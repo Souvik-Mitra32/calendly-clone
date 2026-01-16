@@ -45,6 +45,7 @@ export function EventForm({
 }) {
   const [isSubmitting, startSubmitTransition] = useTransition()
   const [isDeleting, startDeleteTransition] = useTransition()
+
   const defaultValues = event
     ? {
         ...event,
@@ -56,6 +57,7 @@ export function EventForm({
         isActive: true,
         durationInMinutes: 30,
       }
+
   const { handleSubmit, control, setError, formState } = useForm({
     resolver: zodResolver(eventFormSchema),
     defaultValues,
@@ -70,12 +72,12 @@ export function EventForm({
   }
 
   function handleDelete() {
-    startDeleteTransition(async () => {
-      if (event) {
+    if (event) {
+      startDeleteTransition(async () => {
         const message = await deleteEvent(event.id)
         setError("root", { message })
-      }
-    })
+      })
+    }
   }
 
   return (
@@ -218,7 +220,7 @@ export function EventForm({
                     className="order-first"
                     disabled={isSubmitting || isDeleting}
                   >
-                    Delete
+                    {isDeleting ? "Deleting" : "Delete"}
                   </Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
@@ -236,7 +238,8 @@ export function EventForm({
                       onClick={handleDelete}
                       disabled={isSubmitting || isDeleting}
                     >
-                      Delete
+                      {isDeleting && <Spinner />}
+                      {isDeleting ? "Deleting" : "Delete"}
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>

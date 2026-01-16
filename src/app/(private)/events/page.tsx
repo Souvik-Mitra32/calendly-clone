@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import Link from "next/link"
 
 import { CalendarPlus } from "lucide-react"
@@ -17,7 +18,9 @@ export default function EventsPage() {
         </Button>
       </div>
 
-      <EventList />
+      <Suspense>
+        <EventList />
+      </Suspense>
     </>
   )
 }

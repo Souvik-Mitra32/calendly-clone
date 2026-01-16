@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { auth } from "@clerk/nextjs/server"
 
@@ -19,7 +20,9 @@ export default function EditEventPage(props: Props) {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <EditEventForm {...props} />
+        <Suspense>
+          <EditEventForm {...props} />
+        </Suspense>
       </CardContent>
     </Card>
   )
@@ -33,6 +36,13 @@ async function EditEventForm({ params }: Props) {
   if (userId == null) return redirectToSignIn()
 
   const event = await db.query.EventTable.findFirst({
+    columns: {
+      id: true,
+      name: true,
+      description: true,
+      durationInMinutes: true,
+      isActive: true,
+    },
     where: (t, f) => f.and(f.eq(t.clerkUserId, userId), f.eq(t.id, eventId)),
   })
 
