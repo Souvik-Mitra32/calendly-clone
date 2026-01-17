@@ -10,7 +10,7 @@ export default async function HomePage() {
 
   return (
     <div className="text-center container my-4">
-      <h1 className="text-3xl mb-4">Fancy home page</h1>
+      <h1 className="text-3xl mb-4">Calendly</h1>
 
       <div className="flex flex-wrap justify-center items-center gap-2 md:flex-row">
         <Button asChild>

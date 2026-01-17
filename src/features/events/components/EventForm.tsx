@@ -1,12 +1,12 @@
 "use client"
 
-import { TransitionStartFunction, useTransition } from "react"
+import { useTransition } from "react"
 import Link from "next/link"
 import { Controller, useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 
 import { EventTable } from "@/drizzle/schema"
-import { EventFormSchema, eventFormSchema } from "../actions/schema"
+import { eventFormSchema } from "../actions/schema"
 import { createEvent, deleteEvent, updateEvent } from "../actions/action"
 
 import { Input } from "@/components/ui/input"
